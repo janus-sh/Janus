@@ -1,0 +1,124 @@
+button.janus-privacy {
+  -webkit-app-region: no-drag;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 9px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  color: var(--sidebar-foreground, inherit);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+button.janus-privacy::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: url("shield.svg") center/contain no-repeat;
+}
+button.janus-privacy:hover {
+  background: var(
+    --sidebar-accent,
+    color-mix(in srgb, currentColor 8%, transparent)
+  );
+}
+button.janus-privacy:focus-visible,
+#janus-privacy-dialog button:focus-visible {
+  outline: 2px solid #ff4d2c;
+}
+#janus-privacy-dialog {
+  position: fixed;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #383835;
+  border-radius: 16px;
+  background: #10100f;
+  color: #f8f4ea;
+  width: min(626px, calc(100vw - 24px));
+  height: min(790px, calc(100dvh - 40px));
+  overflow: hidden;
+  box-shadow: 0 20px 70px #0005;
+  color-scheme: dark;
+}
+#janus-privacy-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+#janus-privacy-dialog::backdrop {
+  background: #08080880;
+}
+#janus-privacy-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px 10px 24px;
+  border-bottom: 1px solid #323435;
+  font:
+    15px system-ui,
+    sans-serif;
+}
+#janus-privacy-dialog header strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 550;
+}
+#janus-privacy-dialog header strong::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: #ff4d2c;
+  mask: url("shield.svg") center/contain no-repeat;
+}
+#janus-privacy-dialog button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: transparent;
+  color: #f8f4ea;
+  font:
+    24px/1 system-ui,
+    sans-serif;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+#janus-privacy-dialog button:hover {
+  background: #ffffff1a;
+}
+#janus-privacy-dialog p {
+  position: absolute;
+  inset: 44% 24px auto;
+  text-align: center;
+  font-size: 14px;
+  color: #acaeae;
+}
+#janus-privacy-dialog iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  border: 0;
+  visibility: hidden;
+}
+button.janus-privacy::after {
+  content: "Offline";
+  margin-left: auto;
+  font-size: 12px;
+  opacity: 0.8;
+}
+#janus-blocked {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  background: #181816;
+  color: #faf6ec;
+  padding: 12px 16px;
+  border: 1px solid #605e57;
+  border-radius: 10px;
+  font: 14px/1.5 system-ui;
+}

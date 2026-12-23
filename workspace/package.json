@@ -1,0 +1,21 @@
+{
+  "name": "janus-preflight",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node launcher.mjs",
+    "test": "node guard.mjs && node --test *.test.mjs",
+    "demo": "node preview.mjs"
+  },
+  "dependencies": {
+    "@openai/codex": "0.177.3",
+    "@resvg/resvg-js": "2.6.2",
+    "ipaddr.js": "2.5.0",
+    "mmdb-lib": "3.0.5"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "playwright": "1.61.1",
+    "prettier": "3.10.3"
+  }
+}

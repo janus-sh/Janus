@@ -1,4 +1,20 @@
-# Janus
+# Janus · Privacy preview
+
+**What does your AI know about you?**
+
+Start with the [privacy workspace](workspace/README.md) to review machine, browser and network details before opening the T3-based interface. This experimental branch defaults to offline operation.
+
+```sh
+git clone --branch privacy --single-branch https://github.com/janus-sh/Janus.git
+cd Janus/workspace
+node preview.mjs
+```
+
+Open `.build/janus-demo.html` to explore the report with sample data. For the live Linux check, see the [installation instructions](workspace/README.md#start-the-offline-workspace).
+
+## Original Janus CLI
+
+The npm package below installs the terminal agent. Its provider routing is independent of the privacy preview.
 
 ![Janus, a free coding agent in your terminal](docs/assets/janus.png)
 

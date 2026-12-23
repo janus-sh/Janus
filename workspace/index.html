@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Janus · Privacy check</title>
+    <link rel="icon" href="/janus.png" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="/janus.svg" width="144" height="46" alt="Janus" />
+        <span id="mode">Before launch</span>
+      </header>
+      <h1>What can your AI see?</h1>
+      <p id="intro">
+        Check what’s visible on this machine and in your browser before starting
+        Janus.
+      </p>
+      <aside class="offline" role="status">
+        <strong id="provider-state">Checking provider access…</strong>
+        <p id="provider-note">Waiting for the Linux launcher.</p>
+      </aside>
+      <section aria-label="Privacy report">
+        <div id="session" hidden>
+          <h2>Launch settings</h2>
+          <dl></dl>
+        </div>
+        <details id="agents">
+          <summary>
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3 3 7v5c0 4 5 8 9 10 4-2 9-6 9-10V7Z" />
+              <path d="m8 12 3 3 5-6" />
+            </svg>
+            <span
+              >Agent visibility<small id="agent-label"
+                >Codex and Antigravity · Provider regions</small
+              ></span
+            >
+          </summary>
+          <div class="agent-card">
+            <h2>Codex <span>OpenAI</span></h2>
+            <dl>
+              <dt>Launch profile</dt>
+              <dd>Janus</dd>
+              <dt>File scope</dt>
+              <dd id="codex-scope">Unknown</dd>
+              <dt>Provider region</dt>
+              <dd>Unknown</dd>
+            </dl>
+            <p>
+              Codex has not reported a country. A server address alone cannot
+              confirm what OpenAI sees.
+            </p>
+            <div id="codex-check" hidden>
+              <label>
+                <input type="checkbox" id="codex-account" autocomplete="off" />
+                <span
+                  >Allow OpenAI to recognize my ChatGPT account for this sign-in
+                  only.</span
+                >
+              </label>
+              <button id="codex-test" type="button" disabled>
+                Check Strict sign-in
+              </button>
+              <p role="status" id="codex-result">
+                Local check only. No account data leaves Janus.
+              </p>
+            </div>
+          </div>
+          <div class="agent-card" id="google">
+            <h2>Antigravity <span>Google</span></h2>
+            <dl>
+              <dt>Launch profile</dt>
+              <dd>Outside Janus</dd>
+              <dt>IPv4 region</dt>
+              <dd>Not checked</dd>
+              <dt>IPv6 region</dt>
+              <dd id="google-country">Not checked</dd>
+            </dl>
+            <small id="google-detail"></small>
+            <p>
+              Separate license test on this server. This result applies only to
+              the tested connection.
+            </p>
+          </div>
+          <p>Opening this report sends no requests to model providers.</p>
+        </details>
+        <details id="files">
+          <summary>
+            <svg viewBox="0 0 24 24"><path d="M3 5h7l2 3h9v12H3Z" /></svg>
+            <span
+              >File access<small id="guard-state"
+                >Checking Linux file protection…</small
+              ></span
+            >
+          </summary>
+          <p>
+            The workspace and Codex share the Janus profile. Only put projects
+            you want to share in its projects folder.
+          </p>
+          <dl>
+            <dt>Read &amp; write</dt>
+            <dd>~/.local/share/janus</dd>
+            <dt>Read</dt>
+            <dd>Runtime, system tools, selected settings and /proc</dd>
+            <dt>Blocked</dt>
+            <dd>Other personal files, including ~/.ssh and ~/.aws</dd>
+          </dl>
+          <p>
+            Processes share the host. The terminal runs under the same network
+            restrictions as the workspace.
+          </p>
+        </details>
+        <details id="system">
+          <summary>
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="4" width="20" height="14" rx="2" />
+              <path d="M8 21h8M12 18v3" />
+            </svg>
+            <span
+              >Agent machine<small>System, identity and hardware</small></span
+            >
+          </summary>
+          <p>
+            A process on this server can query these details, even with a
+            separate home folder.
+          </p>
+          <dl></dl>
+        </details>
+        <details id="network">
+          <summary>
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <ellipse cx="12" cy="12" rx="4" ry="10" />
+              <path d="M2 12h20" />
+            </svg>
+            <span
+              >Network<small id="network-label"
+                >Interfaces, DNS and location</small
+              ></span
+            >
+          </summary>
+          <p id="network-warning" hidden>
+            Antigravity reported a different country for IPv6. See Agent
+            visibility for the test result.
+          </p>
+          <p>
+            These are the agent server’s addresses. Locations are approximate
+            and checked offline using DB-IP (db-ip.com). A provider may see a
+            different outgoing IP.
+          </p>
+          <dl></dl>
+        </details>
+        <details id="browser">
+          <summary>
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="18" rx="3" />
+              <path d="M2 9h20M6 6h.1M9 6h.1" />
+            </svg>
+            <span
+              >This browser<small>Device, language and time zone</small></span
+            >
+          </summary>
+          <p>
+            Visible to this page on your device. Janus keeps these readings in
+            this tab. The browser may limit precision.
+          </p>
+          <dl></dl>
+        </details>
+      </section>
+      <div class="tools">
+        <button id="reveal" disabled>Show private values</button
+        ><span>Display only</span>
+      </div>
+      <div class="policy">
+        <h2>Launch settings</h2>
+        <label
+          ><input id="locale" type="checkbox" /><span
+            >Use server locale and time zone<small
+              >Off uses C.UTF-8 and UTC for the new process.</small
+            ></span
+          ></label
+        >
+        <p>Separate profile · Workspace telemetry off</p>
+      </div>
+      <footer>
+        <button id="cancel">Cancel</button>
+        <button id="launch" disabled>
+          Open Janus offline <span aria-hidden="true">→</span>
+        </button>
+      </footer>
+      <p id="status" role="status"></p>
+      <noscript>JavaScript is required. No workspace was started.</noscript>
+    </main>
+  </body>
+</html>
